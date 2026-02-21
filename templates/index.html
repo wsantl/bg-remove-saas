@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>wSantx1 BG Remover</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+<body>
+
+    <div class="background-blur"></div>
+
+    <main class="wrapper">
+
+        <section class="hero">
+            <h1>
+                Remova o fundo das suas imagens
+                <span>em segundos</span>
+            </h1>
+            <p>
+                Upload simples. Processamento inteligente.
+                Resultado profissional instantâneo.
+            </p>
+        </section>
+
+        <section class="upload-card">
+
+            <form id="uploadForm" action="/upload" method="POST" enctype="multipart/form-data">
+
+                <label class="upload-area">
+                    <input type="file" id="imageInput" name="image" accept="image/png, image/jpeg" required>
+                    <div class="upload-content">
+                        <div class="upload-icon">⬆</div>
+                        <h3>Arraste sua imagem aqui</h3>
+                        <p>ou clique para selecionar</p>
+                        <small>PNG ou JPG</small>
+                    </div>
+                </label>
+
+                <div class="preview-container">
+                    <img id="previewImage" src="#" alt="Preview">
+                </div>
+
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    Remover Fundo
+                </button>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Processando imagem...</p>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
